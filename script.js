@@ -1176,3 +1176,57 @@ updateClock();
     window.addEventListener('resize', requestUpdate);
     requestUpdate();
 })();
+
+
+// ===============================
+// NAVBAR ACTIVE SECTION ON SCROLL
+// ===============================
+
+const navLinks = document.querySelectorAll('nav a[href^="#"]');
+
+const sections = [
+    "home",
+    "about",
+    "skills",
+    "work",
+    "experience",
+    "achievements",
+    "contact"
+]
+.map(id => document.getElementById(id))
+.filter(Boolean);
+
+function updateActiveNav() {
+    const activationPoint = window.innerHeight * 0.35;
+    let currentSection = sections[0];
+
+    sections.forEach(section => {
+        const rect = section.getBoundingClientRect();
+
+        if (rect.top <= activationPoint) {
+            currentSection = section;
+        }
+    });
+
+    // Ensure the final section activates near the bottom of the page
+    if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 10
+    ) {
+        currentSection = sections[sections.length - 1];
+    }
+
+    navLinks.forEach(link => {
+        link.classList.remove("active");
+
+        if (link.getAttribute("href") === `#${currentSection.id}`) {
+            link.classList.add("active");
+        }
+    });
+}
+
+window.addEventListener("scroll", updateActiveNav);
+window.addEventListener("resize", updateActiveNav);
+window.addEventListener("load", updateActiveNav);
+
+updateActiveNav();
